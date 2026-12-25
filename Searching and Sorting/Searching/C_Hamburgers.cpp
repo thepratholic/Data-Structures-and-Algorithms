@@ -1,60 +1,67 @@
-#include <algorithm>
-#include <iostream>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
+#define int long long
+#define endl '\n'
 
 void solve() {
     string s;
     cin >> s;
-
-    long long nb, ns, nc;
+    int nb, ns, nc;
     cin >> nb >> ns >> nc;
 
-    long long pb, ps, pc;
+    int pb, ps, pc;
     cin >> pb >> ps >> pc;
 
-    long long r;
+    int r;
     cin >> r;
 
-    long long low = 0;
-    long long high = 10000000000000LL;  // 10^13
-    long long ans = 0;
+    int low = 0;
+    int high = 1e13;
 
-    long long count_b = 0, count_s = 0, count_c = 0;
+    int ans = 0;
 
-    for (char c : s) {  // need for 1 hamburger
-        if (c == 'B')
-            count_b++;
-        else if (c == 'S')
-            count_s++;
-        else if (c == 'C')
-            count_c++;
+    int count_b = 0, count_s = 0, count_c = 0;
+    for (char c : s) { // need for 1 hamburger
+        if (c == 'B') count_b++;
+        else if (c == 'S') count_s++;
+        else if (c == 'C') count_c++;
     }
 
+
     while (low <= high) {
-        long long mid = (low + high) >> 1;
+        int mid = (low + high) >> 1;
 
-        long long total_b = max(0LL, count_b * mid - nb);
-        long long total_s = max(0LL, count_s * mid - ns);
-        long long total_c = max(0LL, count_c * mid - nc);
+        int total_b = max(0LL, count_b * mid - nb);
+        int total_s = max(0LL, count_s * mid - ns);
+        int total_c = max(0LL, count_c * mid - nc);
 
-        long long total_cost = total_b * pb + total_s * ps + total_c * pc;
+        int total_cost = total_b * pb + total_s * ps + total_c * pc;
 
         if (total_cost <= r) {
             ans = mid;
             low = mid + 1;
-        } else {
+        }
+
+        else {
             high = mid - 1;
         }
     }
 
     cout << ans << endl;
 }
+// TC : 
+// SC : 
 
-int main() {
-    solve();
+signed main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+
+    int t = 1;
+    // cin >> t;
+    while (t--) {
+        solve();
+    }
+
     return 0;
 }
-
-// TC : O(n + log(10^13))
-// SC : O(n) for the input string, O(1) auxiliary space

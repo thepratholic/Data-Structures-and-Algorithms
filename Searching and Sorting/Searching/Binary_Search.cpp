@@ -7,14 +7,11 @@ int binarySearch(const vector<int>& arr, int n, int x) {
     int high = n - 1;
 
     while (low <= high) {
-        int mid = low + ((high - low) >> 1);  // avoids overflow
+        int mid = (low + high) >> 1;
 
-        if (arr[mid] == x)
-            return mid;
-        else if (arr[mid] < x)
-            low = mid + 1;
-        else
-            high = mid - 1;
+        if (arr[mid] == x) return mid;
+        else if (arr[mid] < x) low = mid + 1;
+        else high = mid - 1;
     }
 
     return -1;
